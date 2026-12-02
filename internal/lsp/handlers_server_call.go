@@ -39,4 +39,11 @@ func initServerCalls(sess *session, on func(on onCall, m ...method)) {
 			c.res(res)
 		})
 	}, workspaceFolders)
+
+	on(func(c caller, j Json) {
+		c.proxy(j, func(res Json) {
+			jsonSettings.disableAnalyzersInConfiguration(j, res)
+			c.res(res)
+		})
+	}, configuration)
 }

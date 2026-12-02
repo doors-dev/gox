@@ -237,6 +237,8 @@ type lspHarness struct {
 	readErr  error
 	readErrM sync.Mutex
 
+	configuration atomic.Value
+
 	closeOnce sync.Once
 }
 
@@ -496,6 +498,9 @@ func (h *lspHarness) handleServerCall(req *jsonrpc2.Request) {
 		}
 		_ = json.Unmarshal(req.Params, &params)
 		results := make([]any, len(params.Items))
+		for i := range results {
+			results[i] = h.configuration.Load()
+		}
 		h.reply(req.ID, results, nil)
 	case "workspace/workspaceFolders":
 		h.foldersM.Lock()

@@ -132,6 +132,6 @@ const (
 	showDocument       method = "window/showDocument"        // skip
 	showMessageRequest method = "window/showMessageRequest"  // skip
 	applyEdit          method = "workspace/applyEdit"        // +
-	configuration      method = "workspace/configuration"    // skip
+	configuration      method = "workspace/configuration"    // +
 	workspaceFolders   method = "workspace/workspaceFolders" // +
 )

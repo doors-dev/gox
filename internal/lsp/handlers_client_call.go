@@ -25,6 +25,7 @@ func initClientCalls(sess *session, on func(h onCall, m ...method)) {
 			sess.addWorkspace(uri)
 		}
 		isVscode := jsonInit.isVscodeExtension(j)
+		jsonSettings.disableAnalyzersInInitialize(j)
 		c.proxy(j, func(res Json) {
 			if isVscode {
 				jsonInit.prepeareForVscodeExtension(res)
