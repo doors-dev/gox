@@ -199,6 +199,43 @@ func TestFormatGenericMethods(t *testing.T) {
 	}
 }
 
+func TestFormatKeepsMultiLineSingleArgumentGenericCalls(t *testing.T) {
+	dir := t.TempDir()
+	goxFile := filepath.Join(dir, "a.gox")
+	src := `package main
+
+func routes() {
+	_ = doors.RouteModel[shared.PathAdmin](
+		doors.RouteMatch(
+			func(p shared.PathAdmin) bool {
+				return p.Path == shared.PageAdminAvatars
+			},
+			doors.RouteCallback(func(ctx context.Context, s doors.Source[shared.PathAdmin]) {
+				a.shell.UpdateMenu(ctx, nil)
+			}),
+		),
+	)
+	_ = Wrap[int](
+		1,
+	)
+	_ = []byte(s)
+	_ = Wrap[int](1)
+}
+`
+	writeFile(t, goxFile, src)
+
+	if err := Format([]string{dir}, false, false, false, true); err != nil {
+		t.Fatalf("Format() error = %v", err)
+	}
+	content, err := os.ReadFile(goxFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(content) != src {
+		t.Fatalf("a.gox =\n%s\nwant unchanged:\n%s", content, src)
+	}
+}
+
 func TestFormatSpacesTypeParameters(t *testing.T) {
 	dir := t.TempDir()
 	goxFile := filepath.Join(dir, "a.gox")

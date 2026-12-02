@@ -307,11 +307,18 @@
   ")"* @do_nothing
 )
 
-(argument_list
-  "(" @append_indent_start @append_input_softline @append_antispace
-  (_)+
-  ")" @prepend_indent_end @prepend_input_softline @prepend_antispace
-  )
+[
+ (argument_list
+   "(" @append_indent_start @append_input_softline @append_antispace
+   (_)+
+   ")" @prepend_indent_end @prepend_input_softline @prepend_antispace
+   )
+ (type_conversion_expression
+   "(" @append_indent_start @append_input_softline @append_antispace
+   operand: (_)
+   ")" @prepend_indent_end @prepend_input_softline @prepend_antispace
+   )
+ ]
 
 [
  (argument_list "," @append_input_softline . ")"* @do_nothing)
